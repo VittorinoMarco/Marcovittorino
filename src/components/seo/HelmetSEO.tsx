@@ -21,7 +21,7 @@ export function HelmetSEO({ title, description, canonical, keywords }: HelmetSEO
       <meta property="og:title" content="Marco Vittorino — Consulente business e informatico" />
       <meta
         property="og:description"
-        content="Strategia, siti web, software su misura e marketing: business e tecnologia nella stessa stanza. Roma."
+        content="Strategia, siti web, software su misura e marketing: business e tecnologia nella stessa stanza. Calabria."
       />
       <meta property="og:image" content={ogImage} />
       <meta property="og:url" content={canonical} />
@@ -29,7 +29,7 @@ export function HelmetSEO({ title, description, canonical, keywords }: HelmetSEO
       <meta name="twitter:title" content="Marco Vittorino — Consulente business e informatico" />
       <meta
         name="twitter:description"
-        content="Strategia, siti web, software su misura e marketing: business e tecnologia nella stessa stanza. Roma."
+        content="Strategia, siti web, software su misura e marketing: business e tecnologia nella stessa stanza. Calabria."
       />
       <meta name="twitter:image" content={ogImage} />
     </Helmet>

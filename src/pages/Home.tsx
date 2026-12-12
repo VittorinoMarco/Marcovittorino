@@ -23,9 +23,9 @@ export default function Home({ loaderDone }: { loaderDone: boolean }) {
       className="min-h-screen"
     >
       <HelmetSEO
-        title="Marco Vittorino — Consulente business e informatico | Roma"
-        description="Marco Vittorino, consulente business e informatico a Roma: strategia, siti web, software su misura, ERP, SaaS e marketing per far crescere la tua azienda."
-        keywords="Marco Vittorino, consulente business, consulente informatico Roma, sviluppo siti web, ERP gestionale, SaaS, marketing digitale, consulenza strategica"
+        title="Marco Vittorino — Consulente business e informatico | Calabria"
+        description="Marco Vittorino, consulente business e informatico in Calabria: strategia, siti web, software su misura, ERP, SaaS e marketing per far crescere la tua azienda."
+        keywords="Marco Vittorino, consulente business, consulente informatico Calabria, sviluppo siti web, ERP gestionale, SaaS, marketing digitale, consulenza strategica"
         canonical="https://marcovittorino.com"
       />
       <Hero loaderDone={loaderDone} />

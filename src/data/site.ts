@@ -2,7 +2,7 @@ export const SITE = {
   name: 'Marco Vittorino',
   role: 'Consulente business & informatico',
   email: 'hello@marcovittorino.com',
-  city: 'Roma',
+  city: 'Calabria',
   url: 'https://marcovittorino.com',
   /** Partita IVA: lasciala vuota finché non la inserisci, così non compare nel footer. */
   piva: '',

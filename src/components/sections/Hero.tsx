@@ -149,7 +149,7 @@ function useStoryMode() {
   )
 }
 
-function useRomeTime() {
+function useLocalTime() {
   const [t, setT] = useState('')
   useEffect(() => {
     const fmt = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' })
@@ -176,7 +176,7 @@ export function Hero({ loaderDone }: { loaderDone: boolean }) {
   const capsRef = useRef<HTMLDivElement>(null)
   const barRef = useRef<HTMLDivElement>(null)
   const underlineRef = useRef<SVGPathElement>(null)
-  const time = useRomeTime()
+  const time = useLocalTime()
   const morph = useRef(0) // capitolo corrente della storia (scritto dallo scroll)
   const [step, setStep] = useState(0)
 
@@ -379,7 +379,7 @@ export function Hero({ loaderDone }: { loaderDone: boolean }) {
               data-hero-in
               className="mt-4 max-w-[40rem] text-[0.98rem] leading-relaxed text-muted short:mt-3 short:text-[0.92rem] max-lg:short:hidden md:mt-5 md:text-[1.08rem]"
             >
-              Consulente business e informatico a Roma. Strategia, siti, software su misura e marketing: un solo interlocutore, dall&apos;idea al sistema.
+              Consulente business e informatico in Calabria. Strategia, siti, software su misura e marketing: un solo interlocutore, dall&apos;idea al sistema.
             </p>
           </div>
 
@@ -597,7 +597,7 @@ export function Hero({ loaderDone }: { loaderDone: boolean }) {
 
             <div data-bar-fade className="hidden lg:block">
               <div data-hero-in className="flex items-center gap-6 font-mono text-[0.72rem] uppercase tracking-[0.18em] text-ink/55 lg:flex">
-                <span>Roma · {time || '--:--'}</span>
+                <span>Calabria · {time || '--:--'}</span>
                 <span className="h-3 w-px bg-ink/20" />
                 <span className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 animate-pulseDot rounded-full bg-signal" />

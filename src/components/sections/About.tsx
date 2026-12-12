@@ -69,7 +69,7 @@ export function About() {
               <FadeUp className="mt-8 space-y-5 text-[1.05rem] leading-relaxed text-muted">
                 <p>
                   Sono <strong className="font-semibold text-ink">Marco Vittorino</strong>, consulente business e
-                  informatico a {SITE.city}. Lavoro con aziende, startup e professionisti per trasformare gli obiettivi
+                  informatico in {SITE.city}. Lavoro con aziende, startup e professionisti per trasformare gli obiettivi
                   di crescita in sistemi concreti: siti ad alte prestazioni, gestionali su misura, prodotti SaaS e
                   strategie di marketing.
                 </p>

@@ -130,7 +130,7 @@ export default function ChiSono() {
     <motion.main ref={rootRef} variants={pageVariants} initial="initial" animate="animate" exit="exit" className="min-h-screen bg-bg">
       <HelmetSEO
         title="Chi sono — Marco Vittorino | Consulente business e informatico"
-        description="Marco Vittorino: consulente business e informatico a Roma. Parto dai numeri, costruisco la tecnologia e misuro i risultati."
+        description="Marco Vittorino: consulente business e informatico in Calabria. Parto dai numeri, costruisco la tecnologia e misuro i risultati."
         canonical="https://marcovittorino.com/chi-sono"
       />
 
@@ -158,7 +158,7 @@ export default function ChiSono() {
             </h1>
             <FadeUp delay={0.5} className="mt-8 max-w-[34rem] space-y-4 text-[1.08rem] leading-relaxed text-muted">
               <p>
-                Sono <strong className="font-semibold text-ink">{SITE.name}</strong>, consulente business e informatico a {SITE.city}. Aiuto aziende e professionisti a trasformare gli obiettivi di crescita in sistemi concreti: siti, gestionali, prodotti SaaS e marketing.
+                Sono <strong className="font-semibold text-ink">{SITE.name}</strong>, consulente business e informatico in {SITE.city}. Aiuto aziende e professionisti a trasformare gli obiettivi di crescita in sistemi concreti: siti, gestionali, prodotti SaaS e marketing.
               </p>
               <p>Parlo la lingua del titolare e quella dello sviluppatore, e faccio in modo che si capiscano.</p>
             </FadeUp>

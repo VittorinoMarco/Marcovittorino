@@ -86,7 +86,7 @@ export default function Contact() {
     >
       <HelmetSEO
         title="Contatti — Marco Vittorino | Parliamo del tuo progetto"
-        description="Contatta Marco Vittorino per consulenza su siti web, software, ERP e strategia di crescita. Roma, Italia."
+        description="Contatta Marco Vittorino per consulenza su siti web, software, ERP e strategia di crescita. Calabria, Italia."
         canonical="https://marcovittorino.com/contatti"
       />
       <div className="absolute inset-0 opacity-60" aria-hidden>
