@@ -1,78 +1,89 @@
 import { Menu } from 'lucide-react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { CopyEmail } from '@/components/ui/CopyEmail'
 import { useMenu } from '@/hooks/useMenu'
+import { useScrollTo } from '@/hooks/useScrollTo'
 
-const links = [
-  { to: '/', label: 'Home' },
-  { to: '/portfolio', label: 'Portfolio' },
-  { to: '/contatti', label: 'Contatti' },
+const ANCHORS = [
+  { id: 'servizi', label: 'Servizi' },
+  { id: 'metodo', label: 'Metodo' },
+  { id: 'lavori', label: 'Lavori' },
 ]
 
+/** Header con pillole scure: leggibili su carta, su inchiostro e sul blu cobalto. */
 export function Navbar() {
   const { open, toggle } = useMenu()
-  const location = useLocation()
+  const scrollTo = useScrollTo()
 
   return (
-    <header className="fixed left-0 right-0 top-8 z-[150] px-6 md:px-10">
-      <nav
-        className="mx-auto grid max-w-[1400px] grid-cols-[1fr_auto] items-center gap-x-4 rounded-full border border-border/80 bg-bg/70 py-3 pl-5 pr-4 backdrop-blur-md lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-5"
-        aria-label="Principale"
-      >
+    <header className="pointer-events-none fixed inset-x-0 top-4 z-[150] px-4 md:top-5 md:px-8">
+      <div className="mx-auto grid max-w-[1500px] grid-cols-[auto_1fr_auto] items-center gap-3 lg:grid-cols-[1fr_auto_1fr]">
         <Link
           to="/"
-          className="group relative justify-self-start font-serif text-xl leading-none tracking-tight text-text md:text-2xl"
+          onClick={(e) => scrollTo('top', e)}
+          aria-label="Marco Vittorino, home"
           data-cursor-hover
+          className="pointer-events-auto flex w-fit items-center gap-3 rounded-full bg-ink py-1.5 pl-1.5 pr-1.5 sm:pr-4 text-bg shadow-[0_8px_30px_-12px_rgba(8,11,20,0.6)] ring-1 ring-bg/10"
         >
-          Marco Vittorino
-          <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-accent transition-all duration-300 group-hover:w-full" />
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-bg font-mono text-[0.72rem] font-medium text-ink">
+            MV
+          </span>
+          <span className="hidden text-[0.92rem] font-semibold sm:inline">Marco Vittorino</span>
         </Link>
 
-        <div className="hidden items-center justify-center gap-8 justify-self-center lg:flex">
-          {links.map((l) => {
-            const active = location.pathname === l.to
-            return (
-              <Link
-                key={l.to}
-                to={l.to}
-                className={`flex items-center gap-2 text-sm font-medium uppercase leading-none tracking-[0.12em] transition-colors ${
-                  active ? 'text-text' : 'text-muted hover:text-text'
-                }`}
-                data-cursor-hover
-              >
-                <span
-                  className={`h-1.5 w-1.5 shrink-0 rounded-full transition-colors ${
-                    active ? 'bg-accent' : 'bg-transparent'
-                  }`}
-                  aria-hidden
-                />
-                {l.label}
-              </Link>
-            )
-          })}
-        </div>
+        <nav
+          aria-label="Principale"
+          className="pointer-events-auto hidden items-center gap-1 justify-self-center rounded-full bg-ink p-1.5 text-bg shadow-[0_8px_30px_-12px_rgba(8,11,20,0.6)] ring-1 ring-bg/10 lg:flex"
+        >
+          {ANCHORS.map((a) => (
+            <a
+              key={a.id}
+              href={`#${a.id}`}
+              onClick={(e) => scrollTo(a.id, e)}
+              data-cursor-hover
+              className="rounded-full px-4 py-2 text-[0.9rem] font-semibold transition-colors hover:bg-bg hover:text-ink"
+            >
+              {a.label}
+            </a>
+          ))}
+          <Link
+            to="/portfolio"
+            data-cursor-hover
+            className="rounded-full px-4 py-2 text-[0.9rem] font-semibold transition-colors hover:bg-bg hover:text-ink"
+          >
+            Portfolio
+          </Link>
+          <Link
+            to="/chi-sono"
+            data-cursor-hover
+            className="rounded-full px-4 py-2 text-[0.9rem] font-semibold transition-colors hover:bg-bg hover:text-ink"
+          >
+            Chi sono
+          </Link>
+        </nav>
 
-        <div className="flex items-center justify-end gap-3 justify-self-end md:gap-5">
+        <div className="pointer-events-auto flex items-center justify-end gap-2 justify-self-end">
+          <CopyEmail className="hidden items-center gap-3 rounded-full bg-ink py-1.5 pl-5 pr-1.5 text-[0.88rem] text-bg shadow-[0_8px_30px_-12px_rgba(8,11,20,0.6)] ring-1 ring-bg/10 xl:flex" />
           <Link
             to="/contatti"
-            className="hidden rounded-full border border-accent bg-accent px-4 py-2 text-xs font-semibold uppercase leading-none tracking-wider text-text transition hover:bg-accent-light sm:inline-flex sm:items-center"
             data-cursor-hover
+            className="hidden rounded-full bg-ink px-5 py-3 text-[0.9rem] font-semibold text-bg ring-1 ring-bg/10 transition-colors hover:bg-bg hover:text-ink sm:inline-flex xl:hidden"
           >
-            Parliamo
+            Scrivimi
           </Link>
           <button
             type="button"
             onClick={toggle}
-            className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs uppercase leading-none tracking-[0.2em] text-text transition hover:border-accent"
             aria-expanded={open}
             aria-label="Apri menu"
             data-cursor-hover
+            className="flex h-12 items-center gap-2 rounded-full bg-ink px-4 text-[0.9rem] font-semibold text-bg ring-1 ring-bg/10 lg:hidden"
           >
-            <Menu className="h-5 w-5 md:hidden" />
-            <span className="hidden sm:inline">Menu</span>
-            <span className="hidden h-px w-6 bg-current md:inline-block" aria-hidden />
+            <Menu className="h-5 w-5" />
+            Menu
           </button>
         </div>
-      </nav>
+      </div>
     </header>
   )
 }

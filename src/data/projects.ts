@@ -1,82 +1,262 @@
-/** Siti realizzati per clienti vs prodotti/software propri */
-export type ProjectGroup = 'siti' | 'progetti-e-prodotti'
+/**
+ * Progetti mostrati nel sito.
+ * - `image`: anteprima reale (screenshot in /public/previews, striscia di 2 schermate).
+ * - `cover`: mockup illustrativo per i progetti riservati o senza anteprima pubblica.
+ * - `url`: link al sito pubblico. I progetti privati dei clienti non hanno link.
+ */
+export type ProjectKind = 'sito' | 'branding' | 'software'
 
-export type PortfolioProject = {
+export type CoverKey = 'erp' | 'lifeos' | 'workhub' | 'salu' | 'menu' | 'typo'
+
+export type Project = {
   id: string
   title: string
-  group: ProjectGroup
-  description: string
+  kinds: ProjectKind[]
+  category: string
+  blurb: string
   tags: string[]
-  href?: string
-  status?: 'live' | 'soon' | 'private'
+  url?: string
+  image?: string
+  cover?: CoverKey
+  /** Per la copertina tipografica. */
+  tone?: { bg: string; fg: string; accent: string }
+  private?: boolean
+  featured?: boolean
 }
 
-export const portfolioProjects: PortfolioProject[] = [
+export const projects: Project[] = [
   {
-    id: 'siti-fb',
-    title: 'Siti web per F&B',
-    group: 'siti',
-    description:
-      'Piattaforma e siti vetrina per ristoranti, pizzerie e hotel: performance, SEO e identità digitale su misura.',
-    tags: ['React', 'WordPress', 'Tailwind'],
-    href: 'https://siti.marcovittorino.com',
-    status: 'live',
-  },
-  {
-    id: 'siti-vetrina',
-    title: 'Siti vetrina e landing',
-    group: 'siti',
-    description:
-      'Landing page e siti one-page per professionisti e brand: focus su conversione e presenza online.',
-    tags: ['Web design', 'SEO', 'Performance'],
-    href: 'https://siti.marcovittorino.com',
-    status: 'live',
+    id: 'spiritoalchemico',
+    title: 'Spirito Alchemico',
+    kinds: ['sito', 'branding'],
+    category: 'Sito · Identità · Liquori',
+    blurb: 'Liquori all’acqua di mare: identità, sito e vendita online per una linea artigianale, con verifica dell’età e gestionale dedicato.',
+    tags: ['Branding', 'Sito', 'E-commerce'],
+    url: 'https://spiritoalchemico.com',
+    image: '/previews/spiritoalchemico.webp',
+    featured: true,
   },
   {
     id: 'erp-spirito',
     title: 'ERP Spirito Alchemico',
-    group: 'progetti-e-prodotti',
-    description: 'Gestionale su misura per cantine e filiere: stock, ordini e tracciabilità.',
-    tags: ['React', 'Node.js', 'PocketBase'],
-    href: 'https://erp.marcovittorino.com',
-    status: 'live',
+    kinds: ['software'],
+    category: 'Software su misura · ERP',
+    blurb: 'Gestionale per magazzino, ordini, spedizioni e provvigioni agenti: ogni vendita tracciata dalla bozza alla consegna. Controllabile anche da ChatGPT e Claude tramite MCP.',
+    tags: ['ERP', 'Magazzino', 'Ordini', 'MCP'],
+    cover: 'erp',
+    private: true,
+    featured: true,
+  },
+  {
+    id: 'workhub',
+    title: 'WorkHub',
+    kinds: ['software'],
+    category: 'Prodotto proprio · Piattaforma di lavoro',
+    blurb: 'Il sistema con cui gestisco tutto il lavoro: social, ticket risolti in autonomia dall’AI, task visibili al cliente e una knowledge del progetto con cui parlare.',
+    tags: ['AI', 'Ticket', 'Social', 'Knowledge'],
+    cover: 'workhub',
+    private: true,
+    featured: true,
+  },
+  {
+    id: 'lumenmaris',
+    title: 'Lumen Maris',
+    kinds: ['sito'],
+    category: 'E-commerce · Handmade',
+    blurb: 'Negozio online di rosari artigianali: atmosfera, fiducia e un percorso d’acquisto pensato per il regalo.',
+    tags: ['E-commerce', 'Design', 'Conversione'],
+    url: 'https://lumenmaris.com',
+    image: '/previews/lumenmaris.webp',
+    featured: true,
+  },
+  {
+    id: 'lidazzurro',
+    title: 'Lid’Azzurro',
+    kinds: ['sito', 'branding'],
+    category: 'Branding · Sito · Ristorazione',
+    blurb: 'Identità, sito e prenotazione dei tavoli per pizzeria e ristorante sul mare: dal logo alla presenza digitale.',
+    tags: ['Branding', 'Sito', 'Marketing'],
+    url: 'https://lidazzurro.it',
+    image: '/previews/lidazzurro.webp',
+    featured: true,
+  },
+  {
+    id: 'lifeos',
+    title: 'Life OS',
+    kinds: ['software'],
+    category: 'Prodotto proprio · Sistema personale',
+    blurb: 'Il sistema operativo con cui organizzo giornate, abitudini e progetti: dashboard, routine e insight. Si usa anche da ChatGPT e Claude tramite MCP.',
+    tags: ['Dashboard', 'Routine', 'AI', 'MCP'],
+    cover: 'lifeos',
+    private: true,
+    featured: true,
+  },
+  {
+    id: 'salu',
+    title: 'Salù',
+    kinds: ['software'],
+    category: 'Prodotto proprio · App mobile',
+    blurb: 'App iOS che legge Apple Salute e Apple Watch e si collega a Life OS e a ChatGPT o Claude per analizzare sonno, allenamenti e routine.',
+    tags: ['iOS', 'Apple Salute', 'AI', 'MCP'],
+    cover: 'salu',
+    private: true,
+    featured: true,
+  },
+  {
+    id: 'veraitalia',
+    title: 'Vera Italia',
+    kinds: ['software', 'sito'],
+    category: 'Motore di prenotazione',
+    blurb: 'Motore di prenotazione per esperienze e ospitalità: disponibilità in tempo reale e richieste dirette, senza intermediari.',
+    tags: ['Prenotazioni', 'Web app', 'Integrazioni'],
+    url: 'https://veraitalia.it',
+    image: '/previews/veraitalia.webp',
+    featured: true,
+  },
+  {
+    id: 'cantinenorma',
+    title: 'Cantine Norma',
+    kinds: ['software', 'sito'],
+    category: 'SaaS proprio · Vino',
+    blurb: 'SaaS per l’e-label del vino: etichetta digitale con QR, generata e assegnata al lotto solo quando serve.',
+    tags: ['SaaS', 'E-label', 'QR'],
+    url: 'https://cantinenorma.it',
+    image: '/previews/cantinenorma.webp',
   },
   {
     id: 'menu-veloci',
     title: 'Menu Veloci',
-    group: 'progetti-e-prodotti',
-    description: 'Prodotto SaaS: menu digitali QR per locali, aggiornabili in tempo reale.',
-    tags: ['React', 'TypeScript', 'Supabase'],
-    href: 'https://menuveloci.it',
-    status: 'live',
+    kinds: ['software'],
+    category: 'SaaS proprio · Menu digitali',
+    blurb: 'Menu digitali con QR code per i locali, aggiornabili in tempo reale e sempre in ordine.',
+    tags: ['SaaS', 'QR', 'Ristorazione'],
+    url: 'https://menuveloci.it',
+    cover: 'menu',
   },
   {
-    id: 'socialhub',
-    title: 'SocialHub',
-    group: 'progetti-e-prodotti',
-    description: 'Automazione e intelligenza artificiale per la gestione dei social.',
-    tags: ['AI', 'React', 'Automation'],
-    status: 'soon',
+    id: 'residencesoleluna',
+    title: 'Residence Soleluna',
+    kinds: ['sito'],
+    category: 'Sito · Ospitalità',
+    blurb: 'Sito per un residence: appartamenti, servizi e richieste di prenotazione diretta.',
+    tags: ['Ospitalità', 'Sito', 'SEO'],
+    url: 'https://residencesoleluna.it',
+    image: '/previews/residencesoleluna.webp',
   },
   {
-    id: 'jarvis',
-    title: 'Jarvis OS',
-    group: 'progetti-e-prodotti',
-    description: 'Sistema privato per finanza, workflow e automazione.',
-    tags: ['TypeScript', 'Finance', 'AI'],
-    status: 'private',
+    id: 'dimoradelleacque',
+    title: 'Dimora delle Acque',
+    kinds: ['sito'],
+    category: 'Sito · Ospitalità',
+    blurb: 'Presenza online di una dimora di charme: immagini grandi, tono calmo, contatto immediato.',
+    tags: ['Ospitalità', 'Sito', 'SEO'],
+    url: 'https://dimoradelleacque.it',
+    image: '/previews/dimoradelleacque.webp',
+  },
+  {
+    id: 'hotelsangiorgio',
+    title: 'Hotel San Giorgio',
+    kinds: ['sito', 'branding'],
+    category: 'Branding · Sito · Ospitalità',
+    blurb: 'Identità e sito per un hotel sulla costa: comunicazione digitale e prenotazioni dirette.',
+    tags: ['Branding', 'Sito', 'Marketing'],
+    url: 'https://hotelsangiorgiosna.it',
+    cover: 'typo',
+    tone: { bg: '#10304B', fg: '#F4EBDD', accent: '#E7B04B' },
+  },
+  {
+    id: 'bencotta',
+    title: 'Bencotta',
+    kinds: ['sito'],
+    category: 'Sito · Ristorazione',
+    blurb: 'Sito per un brand di pizza: menu, ordini online, delivery e franchising in un’unica presenza.',
+    tags: ['Ristorazione', 'Delivery', 'Sito'],
+    url: 'https://bencotta.it',
+    image: '/previews/bencotta.webp',
+  },
+  {
+    id: 'vecchiofrantoio',
+    title: 'Il Vecchio Frantoio',
+    kinds: ['sito', 'branding'],
+    category: 'Branding · Sito · Ristorazione',
+    blurb: 'Ristorante e brace a Diamante: identità, sito e comunicazione.',
+    tags: ['Branding', 'Sito', 'Ristorazione'],
+    url: 'https://www.vecchiofrantoio.com',
+    image: '/previews/vecchiofrantoio.webp',
+  },
+  {
+    id: 'puroburger',
+    title: 'Puro Burger',
+    kinds: ['sito'],
+    category: 'Sito · Ristorazione',
+    blurb: 'Sito e presenza digitale per un burger concept: menu, ordini e identità.',
+    tags: ['Ristorazione', 'Sito'],
+    url: 'https://puroburger.com',
+    cover: 'typo',
+    tone: { bg: '#1B1410', fg: '#F6E7D0', accent: '#FF5A2C' },
+  },
+  {
+    id: 'studiolegalevls',
+    title: 'Studio Legale VLS',
+    kinds: ['sito'],
+    category: 'Sito · Professionisti',
+    blurb: 'Sito istituzionale per lo studio legale associato: autorevolezza, aree di attività e contatto diretto.',
+    tags: ['Professionisti', 'Sito', 'SEO'],
+    url: 'https://www.studiolegalevls.it',
+    image: '/previews/studiolegalevls.webp',
+  },
+  {
+    id: 'fratellimele',
+    title: 'Fratelli Mele',
+    kinds: ['sito'],
+    category: 'Nuovo sito',
+    blurb: 'Il nuovo sito dello showroom Fratelli Mele: ambienti, prodotti e novità, ridisegnato da zero.',
+    tags: ['Redesign', 'Sito', 'SEO'],
+    url: 'https://fratellimele.it',
+    image: '/previews/fratellimele.webp',
+  },
+  {
+    id: 'schisano',
+    title: 'Schisano',
+    kinds: ['sito'],
+    category: 'Nuovo sito',
+    blurb: 'Il nuovo sito di Schisano: un’immagine più forte e un percorso più semplice per chi cerca e chiede.',
+    tags: ['Redesign', 'Sito'],
+    cover: 'typo',
+    tone: { bg: '#0E1322', fg: '#F2F0EB', accent: '#5670FF' },
+    private: true,
+  },
+  {
+    id: 'fiovit',
+    title: 'Fiovit',
+    kinds: ['branding'],
+    category: 'Branding · Marketing digitale',
+    blurb: 'Identità visiva e comunicazione digitale di un nuovo marchio.',
+    tags: ['Branding', 'Marketing'],
+    url: 'https://frizzico.studio/Fiovit.html',
+    image: '/previews/fiovit.webp',
+  },
+  {
+    id: 'figlibottarga',
+    title: 'Figli di Bottarga',
+    kinds: ['branding'],
+    category: 'Branding · Marketing digitale',
+    blurb: 'Brand e comunicazione per un prodotto di eccellenza del territorio.',
+    tags: ['Branding', 'Marketing'],
+    url: 'https://frizzico.studio/Figli-di-bottarga.html',
+    image: '/previews/figlibottarga.webp',
   },
 ]
 
-export type PortfolioFilter = 'tutti' | 'siti' | 'progetti-e-prodotti'
+export type ProjectFilter = 'tutti' | ProjectKind
 
-export function projectMatchesFilter(project: PortfolioProject, filter: PortfolioFilter): boolean {
-  if (filter === 'tutti') return true
-  if (filter === 'siti') return project.group === 'siti'
-  if (filter === 'progetti-e-prodotti') return project.group === 'progetti-e-prodotti'
-  return true
-}
+export const FILTERS: { id: ProjectFilter; label: string }[] = [
+  { id: 'tutti', label: 'Tutti' },
+  { id: 'sito', label: 'Siti web' },
+  { id: 'branding', label: 'Branding' },
+  { id: 'software', label: 'Software & SaaS' },
+]
 
-export function groupLabel(group: ProjectGroup): string {
-  return group === 'siti' ? 'Siti realizzati' : 'Progetti e prodotti'
+export function matchesFilter(p: Project, f: ProjectFilter): boolean {
+  return f === 'tutti' || p.kinds.includes(f)
 }

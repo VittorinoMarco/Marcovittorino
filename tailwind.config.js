@@ -4,24 +4,44 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: '#0a0a0a',
-        surface: '#111111',
-        accent: '#c0392b',
-        'accent-light': '#e74c3c',
-        text: '#f5f0eb',
-        muted: '#888888',
-        border: '#222222',
+        bg: '#F2F0EB',
+        surface: '#E9E6DF',
+        ink: '#080B14',
+        'ink-2': '#0E1322',
+        accent: '#2341F5',
+        'accent-light': '#5670FF',
+        signal: '#FF5A2C',
+        text: '#0A0E1A',
+        muted: '#5E6475',
+        border: '#D6D2C8',
       },
       fontFamily: {
-        serif: ['"DM Serif Display"', 'Georgia', 'serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        sans: ['"Hanken Grotesk"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       fontSize: {
-        'hero': 'clamp(2.5rem, 8vw, 7rem)',
-        'section': 'clamp(2rem, 5vw, 4rem)',
+        hero: 'clamp(2.6rem, 6.2vw, 6.4rem)',
+        section: 'clamp(2.2rem, 5vw, 4.6rem)',
       },
-      backgroundImage: {
-        'grain': "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E\")",
+      keyframes: {
+        marquee: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
+        pulseDot: {
+          '0%,100%': { opacity: '1', transform: 'scale(1)' },
+          '50%': { opacity: '.35', transform: 'scale(.7)' },
+        },
+        floaty: {
+          '0%,100%': { transform: 'translate3d(0,0,0)' },
+          '50%': { transform: 'translate3d(0,-10px,0)' },
+        },
+      },
+      animation: {
+        marquee: 'marquee 40s linear infinite',
+        pulseDot: 'pulseDot 1.8s ease-in-out infinite',
+        floaty: 'floaty 6s ease-in-out infinite',
       },
     },
   },

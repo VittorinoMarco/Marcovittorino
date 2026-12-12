@@ -12,7 +12,8 @@ type MagneticButtonProps = {
   rel?: string
   type?: 'button' | 'submit'
   disabled?: boolean
-  onClick?: () => void
+  onClick?: (e: React.MouseEvent) => void
+  'data-cursor'?: string
 }
 
 export function MagneticButton({
@@ -26,6 +27,7 @@ export function MagneticButton({
   type = 'button',
   disabled,
   onClick,
+  'data-cursor': cursorLabel,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLButtonElement | HTMLAnchorElement | null>(null)
 
@@ -60,7 +62,9 @@ export function MagneticButton({
   const handlers = {
     onMouseMove: onMove,
     onMouseLeave: onLeave,
+    onClick,
     'data-cursor-hover': true as const,
+    ...(cursorLabel ? { 'data-cursor': cursorLabel } : {}),
   }
 
   if (to) {
@@ -96,7 +100,6 @@ export function MagneticButton({
       ref={ref as React.RefObject<HTMLButtonElement>}
       type={type}
       disabled={disabled}
-      onClick={onClick}
       className={`${base} ${className}`}
       {...handlers}
     >

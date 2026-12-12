@@ -1,13 +1,17 @@
 import { motion } from 'framer-motion'
 import { About } from '@/components/sections/About'
+import { Bridge } from '@/components/sections/Bridge'
 import { ContactCTA } from '@/components/sections/ContactCTA'
-import { ExternalProjects } from '@/components/sections/ExternalProjects'
 import { Hero } from '@/components/sections/Hero'
-import { PortfolioPreview } from '@/components/sections/Portfolio'
-import { Quote } from '@/components/sections/Quote'
+import { Manifesto } from '@/components/sections/Manifesto'
+import { Marquee } from '@/components/sections/Marquee'
+import { Mcp } from '@/components/sections/Mcp'
+import { Method } from '@/components/sections/Method'
 import { Services } from '@/components/sections/Services'
-import { pageVariants } from '@/utils/animations'
+import { Simulator } from '@/components/sections/Simulator'
+import { Work } from '@/components/sections/Work'
 import { HelmetSEO } from '@/components/seo/HelmetSEO'
+import { pageVariants } from '@/utils/animations'
 
 export default function Home({ loaderDone }: { loaderDone: boolean }) {
   return (
@@ -19,17 +23,21 @@ export default function Home({ loaderDone }: { loaderDone: boolean }) {
       className="min-h-screen"
     >
       <HelmetSEO
-        title="Marco Vittorino — Growth Business Consultant | Tecnologia, Marketing, Strategia"
-        description="Marco Vittorino è un consulente di crescita business specializzato in siti web, piattaforme software, ERP e strategie di marketing. Roma, Italia."
-        keywords="Marco Vittorino, Vittorino consulente, growth business consultant Roma, sviluppo siti web Roma, consulente marketing digitale, ERP gestionale, SaaS sviluppo"
+        title="Marco Vittorino — Consulente business e informatico | Roma"
+        description="Marco Vittorino, consulente business e informatico a Roma: strategia, siti web, software su misura, ERP, SaaS e marketing per far crescere la tua azienda."
+        keywords="Marco Vittorino, consulente business, consulente informatico Roma, sviluppo siti web, ERP gestionale, SaaS, marketing digitale, consulenza strategica"
         canonical="https://marcovittorino.com"
       />
       <Hero loaderDone={loaderDone} />
-      <About />
+      <Marquee />
+      <Manifesto />
+      <Bridge />
       <Services />
-      <PortfolioPreview />
-      <ExternalProjects />
-      <Quote />
+      <Simulator />
+      <Mcp />
+      <Method />
+      <Work />
+      <About />
       <ContactCTA />
     </motion.main>
   )

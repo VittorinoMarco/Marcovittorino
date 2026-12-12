@@ -1,74 +1,86 @@
 import gsap from 'gsap'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
+const HOVER_SEL = '[data-cursor-hover], a[href], button, [role="button"], input, textarea, select, label'
+
+/**
+ * Cursore: punto + anello che si espande sui link; con data-cursor="etichetta"
+ * mostra un testo dentro il cursore (es. "Apri", "Scorri").
+ */
 export function CustomCursor() {
-  const dotRef = useRef<HTMLDivElement>(null)
-  const activeRef = useRef(false)
-  const [, setTick] = useState(0)
+  const ringRef = useRef<HTMLDivElement>(null)
+  const labelRef = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
-    const mq = window.matchMedia('(pointer: fine)')
-    if (!mq.matches) return
+    if (!window.matchMedia('(pointer: fine)').matches) return
+    const ring = ringRef.current
+    const label = labelRef.current
+    if (!ring || !label) return
 
-    const dot = dotRef.current
-    if (!dot) return
+    gsap.set(ring, { xPercent: -50, yPercent: -50, opacity: 0 })
+    const qx = gsap.quickTo(ring, 'x', { duration: 0.28, ease: 'power3.out' })
+    const qy = gsap.quickTo(ring, 'y', { duration: 0.28, ease: 'power3.out' })
+    let shown = false
 
-    const move = (e: MouseEvent) => {
-      gsap.to(dot, {
-        x: e.clientX,
-        y: e.clientY,
-        duration: 0.15,
-        ease: 'power2.out',
-      })
+    const move = (e: PointerEvent) => {
+      if (!shown) {
+        shown = true
+        gsap.set(ring, { x: e.clientX, y: e.clientY })
+        gsap.to(ring, { opacity: 1, duration: 0.3 })
+      }
+      qx(e.clientX)
+      qy(e.clientY)
     }
 
-    const setActive = (v: boolean) => {
-      if (activeRef.current === v) return
-      activeRef.current = v
-      gsap.to(dot.querySelector('.cursor-core'), {
-        scale: v ? 2.2 : 1,
-        duration: 0.35,
-        ease: 'power2.out',
-      })
-      setTick((t) => t + 1)
-    }
-
-    const over = (e: MouseEvent) => {
-      const t = e.target as HTMLElement | null
-      if (t?.closest('[data-cursor-hover], a[href], button, [role="button"]')) {
-        setActive(true)
+    const setState = (el: Element | null) => {
+      const target = el?.closest<HTMLElement>('[data-cursor]')
+      const text = target?.dataset.cursor
+      const hover = el?.closest(HOVER_SEL)
+      if (text) {
+        label.textContent = text
+        gsap.to(ring, { width: 84, height: 84, duration: 0.4, ease: 'expo.out' })
+        gsap.to(label, { opacity: 1, duration: 0.2 })
+      } else if (hover) {
+        label.textContent = ''
+        gsap.to(ring, { width: 46, height: 46, duration: 0.4, ease: 'expo.out' })
+        gsap.to(label, { opacity: 0, duration: 0.1 })
+      } else {
+        label.textContent = ''
+        gsap.to(ring, { width: 14, height: 14, duration: 0.4, ease: 'expo.out' })
+        gsap.to(label, { opacity: 0, duration: 0.1 })
       }
     }
-
-    const out = (e: MouseEvent) => {
-      const related = e.relatedTarget as HTMLElement | null
-      if (!related?.closest('[data-cursor-hover], a[href], button, [role="button"]')) {
-        setActive(false)
-      }
+    const over = (e: PointerEvent) => setState(e.target as Element)
+    const leave = () => gsap.to(ring, { opacity: 0, duration: 0.2 })
+    const enter = () => {
+      if (shown) gsap.to(ring, { opacity: 1, duration: 0.2 })
     }
+    const down = () => gsap.to(ring, { scale: 0.82, duration: 0.15 })
+    const up = () => gsap.to(ring, { scale: 1, duration: 0.4, ease: 'elastic.out(1,0.5)' })
 
-    window.addEventListener('mousemove', move)
-    document.body.addEventListener('mouseover', over)
-    document.body.addEventListener('mouseout', out)
-
+    window.addEventListener('pointermove', move, { passive: true })
+    document.addEventListener('pointerover', over, { passive: true })
+    document.documentElement.addEventListener('pointerleave', leave)
+    document.documentElement.addEventListener('pointerenter', enter)
+    window.addEventListener('pointerdown', down)
+    window.addEventListener('pointerup', up)
     return () => {
-      window.removeEventListener('mousemove', move)
-      document.body.removeEventListener('mouseover', over)
-      document.body.removeEventListener('mouseout', out)
+      window.removeEventListener('pointermove', move)
+      document.removeEventListener('pointerover', over)
+      document.documentElement.removeEventListener('pointerleave', leave)
+      document.documentElement.removeEventListener('pointerenter', enter)
+      window.removeEventListener('pointerdown', down)
+      window.removeEventListener('pointerup', up)
     }
   }, [])
 
-  if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) {
-    return null
-  }
-
   return (
     <div
-      ref={dotRef}
-      className="pointer-events-none fixed left-0 top-0 z-[300] hidden h-4 w-4 -translate-x-1/2 -translate-y-1/2 mix-blend-difference md:block"
+      ref={ringRef}
+      className="pointer-events-none fixed left-0 top-0 z-[300] hidden h-[14px] w-[14px] items-center justify-center rounded-full bg-white mix-blend-difference md:flex"
       aria-hidden
     >
-      <div className="cursor-core h-full w-full origin-center rounded-full bg-text will-change-transform" />
+      <span ref={labelRef} className="font-mono text-[0.62rem] font-medium uppercase tracking-wider text-black opacity-0" />
     </div>
   )
 }
