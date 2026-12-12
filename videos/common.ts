@@ -1,12 +1,14 @@
 import gsap from 'gsap'
 
 /** Suoni che l'audio sintetizza: stessi istanti della timeline, quindi sempre in sincro. */
-export type CueKind = 'tick' | 'whoosh' | 'pop' | 'chime' | 'swell' | 'count' | 'thud'
+export type CueKind = 'tick' | 'whoosh' | 'pop' | 'chime' | 'swell' | 'count' | 'thud' | 'slam'
 export type Cue = { t: number; kind: CueKind; d?: number; v?: number }
 
 export type Scene = {
   duration: number
   cues: Cue[]
+  /** Se c'è `bpm`, l'audio aggiunge cassa, charleston e basso a tempo. */
+  meta?: { bpm?: number }
   /** Disegna il fotogramma al tempo t (secondi). Puro: può essere chiamato in qualsiasi ordine. */
   seek: (t: number) => void
 }

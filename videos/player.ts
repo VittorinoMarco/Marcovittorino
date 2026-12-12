@@ -1,5 +1,8 @@
+import { sceneAi } from './scene-ai'
 import { sceneLavori } from './scene-lavori'
 import { sceneOg } from './scene-og'
+import { sceneRaffica } from './scene-raffica'
+import { sceneRitmo } from './scene-ritmo'
 import { sceneRisultati } from './scene-risultati'
 import { sceneSistema } from './scene-sistema'
 import type { Cue, Ctx, Scene } from './common'
@@ -10,6 +13,7 @@ declare global {
     __duration?: number
     __cues?: Cue[]
     __seek?: (t: number) => void
+    __meta?: Scene['meta']
   }
 }
 
@@ -21,6 +25,9 @@ const factories: Record<string, (frame: HTMLElement, c: Ctx) => Scene | Promise<
   risultati: sceneRisultati,
   lavori: sceneLavori,
   og: sceneOg,
+  ritmo: sceneRitmo,
+  raffica: sceneRaffica,
+  ai: sceneAi,
 }
 
 async function main() {
@@ -46,6 +53,7 @@ async function main() {
   window.__duration = scene.duration
   window.__cues = scene.cues
   window.__seek = scene.seek
+  window.__meta = scene.meta ?? {}
   scene.seek(0)
   window.__ready = true
 }

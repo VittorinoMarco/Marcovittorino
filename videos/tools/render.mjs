@@ -30,7 +30,7 @@ await page.waitForFunction('window.__ready === true', { timeout: 90000 })
 const duration = await page.evaluate('window.__duration')
 
 if (args.cues) {
-  fs.writeFileSync(args.cues, JSON.stringify({ duration, cues: await page.evaluate('window.__cues') }))
+  fs.writeFileSync(args.cues, JSON.stringify({ duration, cues: await page.evaluate('window.__cues'), meta: await page.evaluate('window.__meta') }))
 }
 
 if (args.stills) {
@@ -40,13 +40,11 @@ if (args.stills) {
   }
   console.log('errori', JSON.stringify(errs.slice(0, 5)))
   await browser.close().catch(() => {})
-process.exit(0)
   process.exit(0)
 }
 
 if (args.cues && !args.out) {
   await browser.close().catch(() => {})
-process.exit(0)
   process.exit(0)
 }
 
