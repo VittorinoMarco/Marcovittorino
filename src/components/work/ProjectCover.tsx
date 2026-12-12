@@ -3,6 +3,7 @@ import { SaluMock } from '@/components/mockups/SaluMock'
 import type { Project } from '@/data/projects'
 
 function host(p: Project) {
+  if (p.label) return p.label
   if (!p.url) return p.soon ? 'presto online' : 'progetto riservato'
   try {
     return new URL(p.url).hostname.replace(/^www\./, '')

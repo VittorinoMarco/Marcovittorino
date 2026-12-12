@@ -5,6 +5,10 @@
  * - `url`: link al sito pubblico. I progetti privati dei clienti non hanno link.
  * - `soon`: sito pronto ma con dominio ancora da collegare: anteprima senza link, etichetta "Presto online".
  */
+/** Cambia questo valore quando rifai un'anteprima: il server le tiene in cache 7 giorni. */
+const PREVIEW_V = '2'
+const preview = (id: string) => `/previews/${id}.webp?v=${PREVIEW_V}`
+
 export type ProjectKind = 'sito' | 'branding' | 'software'
 
 export type CoverKey = 'erp' | 'lifeos' | 'workhub' | 'salu' | 'menu' | 'typo'
@@ -17,6 +21,8 @@ export type Project = {
   blurb: string
   tags: string[]
   url?: string
+  /** Testo nella barra del browser della copertina, per i progetti senza indirizzo pubblico. */
+  label?: string
   image?: string
   cover?: CoverKey
   /** Per la copertina tipografica. */
@@ -35,7 +41,7 @@ export const projects: Project[] = [
     blurb: 'Liquori all’acqua di mare: identità, sito e vendita online per una linea artigianale, con verifica dell’età e gestionale dedicato.',
     tags: ['Branding', 'Sito', 'E-commerce'],
     url: 'https://spiritoalchemico.com',
-    image: '/previews/spiritoalchemico.webp',
+    image: preview('spiritoalchemico'),
     featured: true,
   },
   {
@@ -64,11 +70,11 @@ export const projects: Project[] = [
     id: 'lumenmaris',
     title: 'Lumen Maris',
     kinds: ['sito'],
-    category: 'E-commerce · Handmade',
-    blurb: 'Negozio online di rosari artigianali: atmosfera, fiducia e un percorso d’acquisto pensato per il regalo.',
-    tags: ['E-commerce', 'Design', 'Conversione'],
+    category: 'E-commerce · Profumeria artistica',
+    blurb: 'Sito e pre-order di una profumeria artistica calabrese: profumi all’acqua di mare, affinati sei mesi a 35 metri nel Tirreno.',
+    tags: ['E-commerce', 'Design', 'Pre-order'],
     url: 'https://lumenmaris.it',
-    image: '/previews/lumenmaris.webp',
+    image: preview('lumenmaris'),
     featured: true,
   },
   {
@@ -79,7 +85,7 @@ export const projects: Project[] = [
     blurb: 'Identità, sito e prenotazione dei tavoli per pizzeria e ristorante sul mare: dal logo alla presenza digitale.',
     tags: ['Branding', 'Sito', 'Marketing'],
     url: 'https://lidazzurro.it',
-    image: '/previews/lidazzurro.webp',
+    image: preview('lidazzurro'),
     featured: true,
   },
   {
@@ -111,7 +117,7 @@ export const projects: Project[] = [
     category: 'Sito · Software online',
     blurb: 'Un sito che è anche un software: scegli forma, misura e materiale, carichi il disegno e vedi l’anteprima in scala reale e il prezzo prima di ordinare adesivi su misura.',
     tags: ['Configuratore', 'E-commerce', 'Software'],
-    image: '/previews/adesivendo.webp',
+    image: preview('adesivendo'),
     soon: true,
   },
   {
@@ -122,7 +128,7 @@ export const projects: Project[] = [
     blurb: 'Motore di prenotazione per esperienze e ospitalità: disponibilità in tempo reale e richieste dirette, senza intermediari.',
     tags: ['Prenotazioni', 'Web app', 'Integrazioni'],
     url: 'https://veraitalia.it',
-    image: '/previews/veraitalia.webp',
+    image: preview('veraitalia'),
     featured: true,
   },
   {
@@ -133,7 +139,7 @@ export const projects: Project[] = [
     blurb: 'SaaS per l’e-label del vino: etichetta digitale con QR, generata e assegnata al lotto solo quando serve.',
     tags: ['SaaS', 'E-label', 'QR'],
     url: 'https://cantinenorma.it',
-    image: '/previews/cantinenorma.webp',
+    image: preview('cantinenorma'),
   },
   {
     id: 'menu-veloci',
@@ -153,7 +159,7 @@ export const projects: Project[] = [
     blurb: 'Sito per un residence: appartamenti, servizi e richieste di prenotazione diretta.',
     tags: ['Ospitalità', 'Sito', 'SEO'],
     url: 'https://residencesoleluna.it',
-    image: '/previews/residencesoleluna.webp',
+    image: preview('residencesoleluna'),
   },
   {
     id: 'dimoradelleacque',
@@ -163,7 +169,7 @@ export const projects: Project[] = [
     blurb: 'Presenza online di una dimora di charme: immagini grandi, tono calmo, contatto immediato.',
     tags: ['Ospitalità', 'Sito', 'SEO'],
     url: 'https://dimoradelleacque.it',
-    image: '/previews/dimoradelleacque.webp',
+    image: preview('dimoradelleacque'),
   },
   {
     id: 'hotelsangiorgio',
@@ -184,7 +190,7 @@ export const projects: Project[] = [
     blurb: 'Sito per un brand di pizza: menu, ordini online, delivery e franchising in un’unica presenza.',
     tags: ['Ristorazione', 'Delivery', 'Sito'],
     url: 'https://bencotta.it',
-    image: '/previews/bencotta.webp',
+    image: preview('bencotta'),
   },
   {
     id: 'vecchiofrantoio',
@@ -194,7 +200,7 @@ export const projects: Project[] = [
     blurb: 'Ristorante e brace a Diamante: identità, sito e comunicazione.',
     tags: ['Branding', 'Sito', 'Ristorazione'],
     url: 'https://www.vecchiofrantoio.com',
-    image: '/previews/vecchiofrantoio.webp',
+    image: preview('vecchiofrantoio'),
   },
   {
     id: 'puroburger',
@@ -204,7 +210,7 @@ export const projects: Project[] = [
     blurb: 'Sito per un burger concept che racconta la filiera: carne di scottona, zero additivi, menu e ordini online in un tono diretto.',
     tags: ['Ristorazione', 'Sito', 'Ordini'],
     url: 'https://www.puroburgeritalia.it',
-    image: '/previews/puroburger.webp',
+    image: preview('puroburger'),
   },
   {
     id: 'studiolegalevls',
@@ -214,7 +220,7 @@ export const projects: Project[] = [
     blurb: 'Sito istituzionale per lo studio legale associato: autorevolezza, aree di attività e contatto diretto.',
     tags: ['Professionisti', 'Sito', 'SEO'],
     url: 'https://www.studiolegalevls.it',
-    image: '/previews/studiolegalevls.webp',
+    image: preview('studiolegalevls'),
   },
   {
     id: 'fratellimele',
@@ -223,7 +229,7 @@ export const projects: Project[] = [
     category: 'Nuovo sito',
     blurb: 'Il nuovo sito dello showroom di famiglia, attivo dal 1960: pavimenti, bagni, clima, colori e giardino con un tono più vicino e il contatto sempre a portata.',
     tags: ['Redesign', 'Sito', 'SEO'],
-    image: '/previews/fratellimele.webp',
+    image: preview('fratellimele'),
     soon: true,
   },
   {
@@ -233,28 +239,28 @@ export const projects: Project[] = [
     category: 'Nuovo sito',
     blurb: 'Il nuovo sito della sanitaria: dai prodotti per l’infanzia all’ortopedia, reparti chiari e un percorso semplice per chi cerca e chiede.',
     tags: ['Redesign', 'Sito', 'Reparti'],
-    image: '/previews/schisano.webp',
+    image: preview('schisano'),
     soon: true,
   },
   {
     id: 'fiovit',
     title: 'Fiovit',
     kinds: ['branding'],
-    category: 'Branding · Marketing digitale',
-    blurb: 'Identità visiva e comunicazione digitale di un nuovo marchio.',
-    tags: ['Branding', 'Marketing'],
-    url: 'https://frizzico.studio/Fiovit.html',
-    image: '/previews/fiovit.webp',
+    category: 'Branding · Piattaforma digitale',
+    blurb: 'Identità visiva, sito e comunicazione di una piattaforma digitale per psicologi e terapeuti.',
+    tags: ['Branding', 'Sito', 'Software'],
+    label: 'piattaforma per psicologi',
+    image: preview('fiovit'),
   },
   {
     id: 'figlibottarga',
     title: 'Figli di Bottarga',
-    kinds: ['branding'],
-    category: 'Branding · Marketing digitale',
-    blurb: 'Brand e comunicazione per un prodotto di eccellenza del territorio.',
-    tags: ['Branding', 'Marketing'],
-    url: 'https://frizzico.studio/Figli-di-bottarga.html',
-    image: '/previews/figlibottarga.webp',
+    kinds: ['sito', 'branding'],
+    category: 'Sito · Branding · Ristorazione',
+    blurb: 'Wine bar con cucina a San Nicola Arcella: sito, menù e comunicazione per un locale di pesce locale e vini artigianali.',
+    tags: ['Sito', 'Branding', 'Ristorazione'],
+    url: 'https://www.figlidibottarga.com',
+    image: preview('figlibottarga'),
   },
 ]
 

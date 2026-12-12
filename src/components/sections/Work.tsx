@@ -19,7 +19,7 @@ const SKINS: Record<string, Skin> = {
   spiritoalchemico: light('#0C2A40', '#F4EBDD', '#E7B04B'),
   'erp-spirito': light('#2B0F1C', '#F6EEE6', '#E7B04B'),
   workhub: light('#0E1322', '#F2F0EB', '#FF5A2C'),
-  lumenmaris: light('#EADFD2', '#1B2438', '#A35B6E'),
+  lumenmaris: light('#10303D', '#EEF3EF', '#F2A65A'),
   lifeos: light('#1D1A22', '#F2F0EB', '#FFD9CC'),
   salu: light('#1B1730', '#F2F0EB', '#D9C5F5'),
   veraitalia: light('#23251A', '#F2EBDD', '#C8B572'),
