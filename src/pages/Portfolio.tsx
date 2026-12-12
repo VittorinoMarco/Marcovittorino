@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowUpRight, Lock } from 'lucide-react'
+import { ArrowUpRight, Clock, Lock } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CountUp } from '@/components/mockups/Mockups'
@@ -52,6 +52,10 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
         {p.private ? (
           <span className="absolute left-4 top-14 flex items-center gap-1.5 rounded-full bg-ink/80 px-3 py-1 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-bg backdrop-blur">
             <Lock className="h-3 w-3" /> Riservato
+          </span>
+        ) : p.soon ? (
+          <span className="absolute left-4 top-14 flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-white">
+            <Clock className="h-3 w-3" /> Presto online
           </span>
         ) : null}
         {!p.image ? (

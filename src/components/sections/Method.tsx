@@ -153,20 +153,20 @@ export function Method() {
 
   return (
     <section ref={ref} id="metodo" className="relative bg-accent text-bg">
-      <div data-pin className="relative flex flex-col justify-center overflow-hidden py-24 lg:h-screen lg:py-0">
+      <div data-pin className="relative flex flex-col justify-center overflow-hidden py-24 lg:h-screen lg:pb-[clamp(1rem,3vh,2rem)] lg:pt-[clamp(4.5rem,9vh,6rem)]">
         <div className="absolute inset-0 grain grain-light" aria-hidden />
         <div className="absolute inset-x-0 top-0 hidden h-[3px] bg-bg/20 lg:block">
           <div ref={barRef} className="h-full origin-left scale-x-0 bg-bg" />
         </div>
 
-        <div className="relative z-10 mx-auto mb-10 w-full max-w-[1500px] px-6 md:px-10 lg:mb-14">
+        <div className="relative z-10 mx-auto mb-10 w-full max-w-[1500px] px-6 md:px-10 lg:mb-[clamp(.75rem,4vh,3.5rem)]">
           <div className="flex items-center gap-3">
             <span className="eyebrow text-bg">04</span>
             <span className="eyebrow text-bg/65">Il metodo</span>
           </div>
           <RevealWords
             text="Cinque passi, dal *capire* al misurare."
-            className="display mt-5 max-w-4xl text-[clamp(2.2rem,5vw,4.6rem)]"
+            className="display mt-5 max-w-4xl text-[clamp(1.9rem,min(5vw,8.5vh),4.6rem)] lg:mt-[clamp(.4rem,2vh,1.25rem)]"
             accentClass="accent-serif text-bg"
           />
         </div>
@@ -179,20 +179,20 @@ export function Method() {
             <article
               key={s.n}
               data-step
-              className="relative flex min-h-[420px] w-[82vw] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[2rem] border border-bg/25 bg-ink/20 p-7 backdrop-blur-sm md:w-[56vw] md:p-9 lg:h-[56vh] lg:w-[34vw] lg:max-w-[520px]"
+              className="relative flex min-h-[420px] lg:min-h-[260px] w-[82vw] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[2rem] border border-bg/25 bg-ink/20 p-7 backdrop-blur-sm md:w-[56vw] md:p-9 lg:h-[52vh] lg:w-[34vw] lg:max-w-[520px] lg:p-[clamp(1.1rem,3.2vh,2.25rem)]"
             >
               <div className="flex items-start justify-between">
                 <span
                   data-num
-                  className="display text-[clamp(4.5rem,9vw,8rem)] leading-none text-transparent [-webkit-text-stroke:1.5px_#F2F0EB]"
+                  className="display text-[clamp(3.2rem,min(9vw,14vh),8rem)] leading-none text-transparent [-webkit-text-stroke:1.5px_#F2F0EB]"
                 >
                   {s.n}
                 </span>
                 <div className="max-w-[52%] overflow-hidden pt-3">{s.glyph}</div>
               </div>
               <div>
-                <h3 className="display text-[clamp(1.8rem,3vw,2.8rem)]">{s.title}</h3>
-                <p className="mt-3 max-w-md text-[1.02rem] leading-relaxed text-bg/80">{s.text}</p>
+                <h3 className="display text-[clamp(1.5rem,min(3vw,4.8vh),2.8rem)]">{s.title}</h3>
+                <p className="mt-3 max-w-md text-[1.02rem] leading-relaxed text-bg/80 short:lg:mt-1.5 short:lg:text-[.93rem] short:lg:leading-snug">{s.text}</p>
               </div>
             </article>
           ))}

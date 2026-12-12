@@ -105,21 +105,21 @@ export function Bridge() {
 
   return (
     <section ref={ref} id="sistema" className="relative bg-ink text-bg">
-      <div data-stage className="relative flex min-h-screen flex-col justify-center overflow-hidden py-24 lg:h-screen lg:py-0">
+      <div data-stage className="relative flex min-h-screen flex-col justify-center overflow-hidden py-24 lg:h-screen lg:pb-[clamp(1rem,3vh,2rem)] lg:pt-[clamp(4.75rem,9vh,6rem)]">
         <ShaderBackground />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/90 via-transparent to-ink/90" aria-hidden />
         <div className="absolute inset-0 grain grain-light" aria-hidden />
 
         <div className="relative z-10 mx-auto w-full max-w-[1500px] px-6 md:px-10">
-          <div className="mb-10 flex flex-col justify-between gap-6 lg:mb-12 lg:flex-row lg:items-end">
+          <div className="mb-10 flex flex-col justify-between gap-6 lg:mb-[clamp(.75rem,3.2vh,3rem)] lg:flex-row lg:items-end">
             <div>
-              <div className="mb-5 flex items-center gap-3">
+              <div className="mb-5 flex items-center gap-3 lg:mb-[clamp(.4rem,1.6vh,1.25rem)]">
                 <span className="eyebrow text-accent-light">02</span>
                 <span className="eyebrow text-bg/50">Dal problema al sistema</span>
               </div>
               <RevealWords
                 text="Ogni problema di business ha un *sistema* che lo risolve."
-                className="display max-w-4xl text-[clamp(2rem,4.2vw,4rem)]"
+                className="display max-w-4xl text-[clamp(1.7rem,min(4.2vw,7vh),4rem)]"
                 accentClass="accent-serif text-accent-light"
               />
             </div>
@@ -129,7 +129,7 @@ export function Bridge() {
             </div>
           </div>
 
-          <div className="space-y-3 lg:space-y-3.5">
+          <div className="space-y-3 lg:space-y-[clamp(.3rem,1.1vh,.875rem)]">
             {PAIRS.map((pair, i) => (
               <div
                 key={pair.problem}
@@ -138,10 +138,10 @@ export function Bridge() {
               >
                 <div
                   data-p
-                  className="rounded-2xl border border-bg/15 bg-bg/[0.06] px-5 py-4 backdrop-blur-sm lg:-translate-x-6"
+                  className="rounded-2xl border border-bg/15 bg-bg/[0.06] px-5 py-4 backdrop-blur-sm lg:-translate-x-6 lg:py-[clamp(.5rem,1.5vh,1rem)]"
                 >
                   <p className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-signal">Problema 0{i + 1}</p>
-                  <p className="mt-1.5 text-[1.02rem] font-medium leading-snug text-bg md:text-[1.1rem]">{pair.problem}</p>
+                  <p className="mt-1.5 text-[1.02rem] font-medium leading-snug text-bg md:text-[1.1rem] short:lg:mt-0.5 short:lg:text-[.92rem]">{pair.problem}</p>
                 </div>
 
                 <div className="relative hidden h-px items-center lg:flex" aria-hidden>
@@ -156,12 +156,12 @@ export function Bridge() {
 
                 <div
                   data-s
-                  className="relative rounded-2xl border border-accent-light/40 bg-accent/25 px-5 py-4 backdrop-blur-sm"
+                  className="relative rounded-2xl border border-accent-light/40 bg-accent/25 px-5 py-4 backdrop-blur-sm lg:py-[clamp(.5rem,1.5vh,1rem)]"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <p className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-accent-light">Sistema 0{i + 1}</p>
-                      <p className="mt-1.5 text-[1.02rem] font-medium leading-snug text-bg md:text-[1.1rem]">{pair.system}</p>
+                      <p className="mt-1.5 text-[1.02rem] font-medium leading-snug text-bg md:text-[1.1rem] short:lg:mt-0.5 short:lg:text-[.92rem]">{pair.system}</p>
                     </div>
                     <span
                       data-check

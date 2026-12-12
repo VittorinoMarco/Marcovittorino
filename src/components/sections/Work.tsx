@@ -106,7 +106,7 @@ export function Work() {
                         0{i + 1} / 0{ITEMS.length}
                       </span>
                       <span className="font-mono text-[0.68rem] uppercase tracking-[0.18em]" style={{ color: skin.sub }}>
-                        {p.private ? 'Progetto riservato' : p.category.split('·')[0]?.trim()}
+                        {p.private ? 'Progetto riservato' : p.soon ? 'Presto online' : p.category.split('·')[0]?.trim()}
                       </span>
                     </div>
                     <div>

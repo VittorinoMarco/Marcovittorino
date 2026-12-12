@@ -3,6 +3,7 @@
  * - `image`: anteprima reale (screenshot in /public/previews, striscia di 2 schermate).
  * - `cover`: mockup illustrativo per i progetti riservati o senza anteprima pubblica.
  * - `url`: link al sito pubblico. I progetti privati dei clienti non hanno link.
+ * - `soon`: sito pronto ma con dominio ancora da collegare: anteprima senza link, etichetta "Presto online".
  */
 export type ProjectKind = 'sito' | 'branding' | 'software'
 
@@ -21,6 +22,7 @@ export type Project = {
   /** Per la copertina tipografica. */
   tone?: { bg: string; fg: string; accent: string }
   private?: boolean
+  soon?: boolean
   featured?: boolean
 }
 
@@ -65,7 +67,7 @@ export const projects: Project[] = [
     category: 'E-commerce · Handmade',
     blurb: 'Negozio online di rosari artigianali: atmosfera, fiducia e un percorso d’acquisto pensato per il regalo.',
     tags: ['E-commerce', 'Design', 'Conversione'],
-    url: 'https://lumenmaris.com',
+    url: 'https://lumenmaris.it',
     image: '/previews/lumenmaris.webp',
     featured: true,
   },
@@ -101,6 +103,16 @@ export const projects: Project[] = [
     cover: 'salu',
     private: true,
     featured: true,
+  },
+  {
+    id: 'adesivendo',
+    title: 'Adesivendo',
+    kinds: ['sito', 'software'],
+    category: 'Sito · Software online',
+    blurb: 'Un sito che è anche un software: scegli forma, misura e materiale, carichi il disegno e vedi l’anteprima in scala reale e il prezzo prima di ordinare adesivi su misura.',
+    tags: ['Configuratore', 'E-commerce', 'Software'],
+    image: '/previews/adesivendo.webp',
+    soon: true,
   },
   {
     id: 'veraitalia',
@@ -189,11 +201,10 @@ export const projects: Project[] = [
     title: 'Puro Burger',
     kinds: ['sito'],
     category: 'Sito · Ristorazione',
-    blurb: 'Sito e presenza digitale per un burger concept: menu, ordini e identità.',
-    tags: ['Ristorazione', 'Sito'],
-    url: 'https://puroburger.com',
-    cover: 'typo',
-    tone: { bg: '#1B1410', fg: '#F6E7D0', accent: '#FF5A2C' },
+    blurb: 'Sito per un burger concept che racconta la filiera: carne di scottona, zero additivi, menu e ordini online in un tono diretto.',
+    tags: ['Ristorazione', 'Sito', 'Ordini'],
+    url: 'https://www.puroburgeritalia.it',
+    image: '/previews/puroburger.webp',
   },
   {
     id: 'studiolegalevls',
@@ -210,21 +221,20 @@ export const projects: Project[] = [
     title: 'Fratelli Mele',
     kinds: ['sito'],
     category: 'Nuovo sito',
-    blurb: 'Il nuovo sito dello showroom Fratelli Mele: ambienti, prodotti e novità, ridisegnato da zero.',
+    blurb: 'Il nuovo sito dello showroom di famiglia, attivo dal 1960: pavimenti, bagni, clima, colori e giardino con un tono più vicino e il contatto sempre a portata.',
     tags: ['Redesign', 'Sito', 'SEO'],
-    url: 'https://fratellimele.it',
     image: '/previews/fratellimele.webp',
+    soon: true,
   },
   {
     id: 'schisano',
-    title: 'Schisano',
+    title: 'Sanitaria Schisano',
     kinds: ['sito'],
     category: 'Nuovo sito',
-    blurb: 'Il nuovo sito di Schisano: un’immagine più forte e un percorso più semplice per chi cerca e chiede.',
-    tags: ['Redesign', 'Sito'],
-    cover: 'typo',
-    tone: { bg: '#0E1322', fg: '#F2F0EB', accent: '#5670FF' },
-    private: true,
+    blurb: 'Il nuovo sito della sanitaria: dai prodotti per l’infanzia all’ortopedia, reparti chiari e un percorso semplice per chi cerca e chiede.',
+    tags: ['Redesign', 'Sito', 'Reparti'],
+    image: '/previews/schisano.webp',
+    soon: true,
   },
   {
     id: 'fiovit',

@@ -2,12 +2,12 @@ import { ErpMock, LifeOSMock, MenuMock, TypoCover, WorkHubMock } from '@/compone
 import { SaluMock } from '@/components/mockups/SaluMock'
 import type { Project } from '@/data/projects'
 
-function host(url?: string) {
-  if (!url) return 'progetto riservato'
+function host(p: Project) {
+  if (!p.url) return p.soon ? 'presto online' : 'progetto riservato'
   try {
-    return new URL(url).hostname.replace(/^www\./, '')
+    return new URL(p.url).hostname.replace(/^www\./, '')
   } catch {
-    return url
+    return p.url
   }
 }
 
@@ -20,7 +20,7 @@ export function ProjectCover({ p, className = '', pan = true }: { p: Project; cl
           <span className="h-2 w-2 rounded-full bg-[#FF5A2C]" />
           <span className="h-2 w-2 rounded-full bg-black/15" />
           <span className="h-2 w-2 rounded-full bg-black/15" />
-          <span className="ml-3 flex-1 truncate rounded-full bg-black/[0.06] px-3 py-0.5 font-mono text-[0.62rem] text-black/45">{host(p.url)}</span>
+          <span className="ml-3 flex-1 truncate rounded-full bg-black/[0.06] px-3 py-0.5 font-mono text-[0.62rem] text-black/45">{host(p)}</span>
         </div>
         <div className="relative min-h-0 flex-1 overflow-hidden bg-[#111]">
           <img

@@ -3,6 +3,10 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      screens: {
+        // schermi bassi (portatili piccoli, finestre ridotte)
+        short: { raw: '(max-height: 719px)' },
+      },
       colors: {
         bg: '#F2F0EB',
         surface: '#E9E6DF',

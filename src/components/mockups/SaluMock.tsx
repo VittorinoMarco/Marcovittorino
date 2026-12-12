@@ -88,11 +88,11 @@ function ScreenToday() {
         </span>
         <Bell size="1.3em" style={{ opacity: 0.85 }} />
       </div>
-      <h3 style={{ marginTop: '1em', fontSize: '2em', lineHeight: 1.08, fontWeight: 300, letterSpacing: '-.02em' }}>
+      <p style={{ marginTop: '1em', fontSize: '2em', lineHeight: 1.08, fontWeight: 300, letterSpacing: '-.02em' }}>
         Com&apos;è andata
         <br />
         <b style={{ fontWeight: 700 }}>la tua notte</b>
-      </h3>
+      </p>
       <p style={{ marginTop: '.65em', fontSize: '.74em', color: MUTE, lineHeight: 1.45 }}>Media degli ultimi 7 giorni: 7 h 22 min, orari di addormentamento piuttosto regolari.</p>
 
       <div style={{ marginTop: '1em', padding: '1em', borderRadius: '1.5em', background: CARD }}>
@@ -171,7 +171,7 @@ const METRICS: Metric[] = [
 function ScreenHealth() {
   return (
     <div style={{ padding: '3.6em 1.1em 0' }}>
-      <h3 style={{ marginTop: '.9em', fontSize: '2.2em', fontWeight: 700, letterSpacing: '-.02em' }}>Salute</h3>
+      <p style={{ marginTop: '.9em', fontSize: '2.2em', fontWeight: 700, letterSpacing: '-.02em' }}>Salute</p>
       <Chips items={['Tutto', 'Cuore', 'Respiro', 'Movimento']} active="Tutto" />
       <div className="grid grid-cols-2" style={{ marginTop: '1em', gap: '.7em' }}>
         {METRICS.map((m, i) => (
@@ -208,11 +208,11 @@ function ScreenAlarm() {
   return (
     <div style={{ padding: '3.6em 1.1em 0' }}>
       <div className="flex items-start justify-between" style={{ marginTop: '.8em' }}>
-        <h3 style={{ fontSize: '2em', lineHeight: 1.08, fontWeight: 300, letterSpacing: '-.02em' }}>
+        <p style={{ fontSize: '2em', lineHeight: 1.08, fontWeight: 300, letterSpacing: '-.02em' }}>
           Le tue
           <br />
           <b style={{ fontWeight: 700 }}>sveglie</b>
-        </h3>
+        </p>
         <span className="flex items-center justify-center rounded-full" style={{ width: '2.8em', height: '2.8em', background: '#F2F0EB', color: '#1b1830' }}>
           <Plus size="1.4em" />
         </span>

@@ -1,73 +1,23 @@
 import gsap from 'gsap'
 import { useEffect, useRef } from 'react'
-import { PORTRAIT } from '@/data/portrait'
+import {
+  BLUE,
+  CELL_ASPECT,
+  CLASSES,
+  COBALT,
+  COLS,
+  FILLED,
+  INK,
+  LEVEL,
+  N,
+  ROWS,
+  SIGNAL,
+  glyphFor,
+  type PortraitMode,
+} from './portraitCells'
+import { buildAtlas, drawMorph, warmMorph, type Atlas } from './portraitMorph'
 
-export type PortraitMode = 'code' | 'business'
-
-const COLS = PORTRAIT.cols
-const ROWS = PORTRAIT.rows
-const N = COLS * ROWS
-const CELL_ASPECT = 1.85 // altezza / larghezza di una cella (deve combaciare con il bake)
-
-/** Pool di glifi per livello di densità (1..9), per modalità. */
-const POOLS: Record<PortraitMode, string[][]> = {
-  code: [
-    ['.', '·'],
-    [',', ':'],
-    [';', '-', '_'],
-    ['/', '\\', '=', '+'],
-    ['(', ')', '[', ']', '*'],
-    ['{', '}', '<', '>', '?'],
-    ['#', '&', '$', '!'],
-    ['0', '1', '%', '@'],
-    ['@', '#', '&', '0'],
-  ],
-  business: [
-    ['.', '·'],
-    [',', ':'],
-    ['-', '+', '~'],
-    ['%', '=', '↗'],
-    ['€', '$', '£', '%'],
-    ['Σ', 'Δ', '%', '+'],
-    ['€', '#', '$', '&'],
-    ['€', 'Σ', '@', '%'],
-    ['€', '@', 'Σ', '#'],
-  ],
-}
-
-const LEVEL = new Uint8Array(N)
-const BLUE = new Uint8Array(N)
-const SEED = new Uint8Array(N)
-/** indici delle celle per classe (livello 1..9 × blu 0/1) per disegnare a lotti */
-const CLASSES: number[][] = Array.from({ length: 18 }, () => [])
-const FILLED: number[] = []
-
-for (let r = 0; r < ROWS; r++) {
-  const line = PORTRAIT.data[r] ?? ''
-  for (let c = 0; c < COLS; c++) {
-    const ch = line[c]
-    const i = r * COLS + c
-    SEED[i] = ((r * 73856093) ^ (c * 19349663)) % 251 & 255
-    if (!ch || ch === ' ') continue
-    const v = parseInt(ch, 36)
-    const blue = v >= 10 ? 1 : 0
-    const lvl = blue ? v - 10 : v
-    if (lvl < 1) continue
-    LEVEL[i] = lvl
-    BLUE[i] = blue
-    CLASSES[(lvl - 1) * 2 + blue].push(i)
-    FILLED.push(i)
-  }
-}
-
-const INK = '#0A0E1A'
-const COBALT = '#2341F5'
-const SIGNAL = '#FF5A2C'
-
-function glyphFor(mode: PortraitMode, i: number): string {
-  const pool = POOLS[mode][LEVEL[i] - 1]
-  return pool[SEED[i] % pool.length]
-}
+export type { PortraitMode }
 
 function buildLayer(mode: PortraitMode, W: number, H: number, dpr: number): HTMLCanvasElement {
   const cv = document.createElement('canvas')
@@ -101,9 +51,11 @@ type Props = {
   mode: PortraitMode
   ready: boolean
   className?: string
+  /** progresso della trasformazione allo scroll (0 = ritratto, 1 = grafico), scritto da fuori */
+  progress?: { current: number }
 }
 
-export function AsciiPortrait({ mode, ready, className = '' }: Props) {
+export function AsciiPortrait({ mode, ready, className = '', progress }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
@@ -129,7 +81,14 @@ export function AsciiPortrait({ mode, ready, className = '' }: Props) {
     visible: true,
     reduced: false,
     ready: false,
+    pSm: 0,
+    tLast: 0,
+    atlas: null as Atlas | null,
+    progress: undefined as { current: number } | undefined,
   })
+  useEffect(() => {
+    S.current.progress = progress
+  }, [progress])
 
   // cambio modalità → onda
   useEffect(() => {
@@ -171,6 +130,7 @@ export function AsciiPortrait({ mode, ready, className = '' }: Props) {
       s.introP = 1
       return
     }
+    warmMorph()
     const tween = gsap.to(s, {
       introP: 1,
       duration: 2.2,
@@ -211,6 +171,7 @@ export function AsciiPortrait({ mode, ready, className = '' }: Props) {
         code: buildLayer('code', s.W, s.H, dpr),
         business: buildLayer('business', s.W, s.H, dpr),
       }
+      s.atlas = null // si ricostruisce al primo uso, alla nuova dimensione
     }
 
     let buildTimer = 0
@@ -266,7 +227,7 @@ export function AsciiPortrait({ mode, ready, className = '' }: Props) {
       s.py = y
       s.lastPx = Math.min(1, Math.max(0, x / rect.width))
       s.lastPy = Math.min(1, Math.max(0, y / (rect.width * ((ROWS * CELL_ASPECT) / COLS))))
-      if (!s.reduced && s.introP > 0.98) {
+      if (!s.reduced && s.introP > 0.98 && s.pSm < 0.001) {
         const cw = s.W / COLS
         impulse(x, y, Math.max(46, s.W * 0.085), cw * 0.35, speed * 0.05)
       }
@@ -276,7 +237,7 @@ export function AsciiPortrait({ mode, ready, className = '' }: Props) {
       s.py = -9999
     }
     const onDown = (e: PointerEvent) => {
-      if (s.reduced || s.introP < 0.98) return
+      if (s.reduced || s.introP < 0.98 || s.pSm > 0.001) return
       const rect = wrap.getBoundingClientRect()
       impulse(e.clientX - rect.left, e.clientY - rect.top, s.W * 0.28, s.W / COLS * 2.2, 2.4)
     }
@@ -289,6 +250,13 @@ export function AsciiPortrait({ mode, ready, className = '' }: Props) {
       if (!s.visible || !s.W) return
       const cw = s.W / COLS
       const ch = s.H / ROWS
+
+      // progresso dello scroll, smorzato: il movimento resta fluido anche se la rotella scatta
+      const dt = s.tLast ? Math.min(64, t - s.tLast) : 16
+      s.tLast = t
+      const target = s.reduced ? 0 : (s.progress?.current ?? 0)
+      s.pSm += (target - s.pSm) * (1 - Math.exp(-dt / 95))
+      if (Math.abs(target - s.pSm) < 0.0006) s.pSm = target
 
       // sfarfallio idle
       if (!s.reduced && s.introP > 0.98 && t > flickerAt) {
@@ -324,6 +292,13 @@ export function AsciiPortrait({ mode, ready, className = '' }: Props) {
       ctx.setTransform(s.dpr, 0, 0, s.dpr, 0, 0)
       ctx.clearRect(0, 0, s.W, s.H)
       if (s.introP <= 0) return
+
+      // trasformazione: ogni carattere è una particella (il ritratto fermo usa il livello pre-disegnato)
+      if (s.pSm > 0.0005 && s.introP > 0.98) {
+        if (!s.atlas) s.atlas = buildAtlas(ch, s.dpr)
+        drawMorph(ctx, s.W, s.H, s.pSm, s.atlas)
+        return
+      }
 
       ctx.save()
       if (s.introP < 1) {

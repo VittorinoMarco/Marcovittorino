@@ -209,7 +209,7 @@ export function Services() {
             aria-hidden
           />
 
-          <div className="relative mx-auto grid h-full max-w-[1500px] grid-cols-[0.82fr_1.18fr] gap-10 px-10 pb-10 pt-28 xl:gap-16">
+          <div className="relative mx-auto grid h-full max-w-[1500px] grid-cols-[0.82fr_1.18fr] gap-10 px-10 pb-[clamp(1rem,4vh,2.5rem)] pt-[clamp(5rem,12vh,7rem)] xl:gap-16">
             {/* testo */}
             <div className="relative flex min-h-0 flex-col">
               <div className="flex items-center justify-between">
@@ -218,13 +218,13 @@ export function Services() {
                   <b data-s-count className="text-ink">01</b> / {String(SERVICES.length).padStart(2, '0')}
                 </span>
               </div>
-              <div className="relative mt-8 min-h-0 flex-1">
+              <div className="relative mt-[clamp(.75rem,3.2vh,2rem)] min-h-0 flex-1">
                 {SERVICES.map((s, i) => (
                   <div key={s.n} data-s-text className="absolute inset-x-0 top-0" aria-hidden={i !== 0 ? undefined : undefined}>
                     <span className="font-mono text-sm text-accent">{s.n}</span>
-                    <h3 className="display mt-3 text-[clamp(2.3rem,4vw,4.1rem)] leading-[0.98] text-ink">{s.title}</h3>
-                    <p className="mt-6 max-w-[30rem] text-[1.08rem] leading-relaxed text-muted">{s.tagline}</p>
-                    <ul className="mt-7 flex max-w-[30rem] flex-wrap gap-2">
+                    <h3 className="display mt-3 text-[clamp(2rem,min(4vw,7.6vh),4.1rem)] leading-[0.98] text-ink">{s.title}</h3>
+                    <p className="mt-[clamp(.75rem,2.4vh,1.5rem)] max-w-[30rem] text-[clamp(.95rem,2.4vh,1.08rem)] leading-relaxed text-muted">{s.tagline}</p>
+                    <ul className="mt-[clamp(.75rem,2.6vh,1.75rem)] flex max-w-[30rem] flex-wrap gap-2">
                       {s.points.map((t) => (
                         <li key={t} className="rounded-full border border-ink/15 bg-bg/70 px-3.5 py-1.5 font-mono text-[0.72rem] text-ink/70 backdrop-blur">
                           {t}
@@ -235,20 +235,20 @@ export function Services() {
                 ))}
               </div>
               {/* indice con avanzamento */}
-              <div className="relative mt-4 flex items-stretch gap-5">
-                <div className="relative w-px bg-ink/15">
+              <div className="relative mt-[clamp(.5rem,2vh,1rem)] flex items-stretch gap-5">
+                <div className="relative w-px bg-ink/15 short:hidden">
                   <div data-s-bar className="absolute inset-x-[-0.5px] top-0 h-full w-[2px] origin-top scale-y-0 bg-accent" />
                 </div>
-                <ol className="space-y-1.5 py-0.5">
+                <ol className="space-y-1.5 py-0.5 short:flex short:items-center short:space-y-0 short:gap-3.5">
                   {SERVICES.map((s) => (
                     <li
                       key={s.n}
                       data-s-nav
                       data-active="0"
-                      className="flex items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-ink/35 transition-colors duration-300 data-[active=1]:text-ink"
+                      className="group flex items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-ink/35 transition-colors duration-300 data-[active=1]:text-ink"
                     >
                       <span>{s.n}</span>
-                      <span className="normal-case tracking-normal">{s.title.split(':')[0]}</span>
+                      <span className="normal-case tracking-normal short:hidden short:group-data-[active=1]:inline">{s.title.split(':')[0]}</span>
                     </li>
                   ))}
                 </ol>

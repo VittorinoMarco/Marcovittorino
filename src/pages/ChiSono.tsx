@@ -207,7 +207,7 @@ export default function ChiSono() {
       <section className="relative bg-ink text-bg">
         <div className="mx-auto grid max-w-[1500px] gap-10 px-6 py-24 md:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:py-32">
           <div className="hidden lg:block">
-            <div className="sticky top-24">
+            <div className="sticky top-24 mx-auto" style={{ maxWidth: 'calc((100svh - 14rem) / 1.064 + 2rem)' }}>
               <div className="relative overflow-hidden rounded-[2rem] bg-bg p-4 shadow-[0_40px_100px_-40px_rgba(35,65,245,0.55)]">
                 <AsciiPortrait mode={mode} ready />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[26%] bg-gradient-to-t from-bg to-transparent" aria-hidden />
