@@ -321,6 +321,92 @@ export function buildAtlas(ch: number, dpr: number): Atlas {
   return { canvas: cv, px, css, k }
 }
 
+/* ── il mouse sposta i caratteri di ogni capitolo, come sul ritratto ───── */
+export type Fx = {
+  ox: Float32Array // spostamento in px
+  oy: Float32Array
+  vx: Float32Array // velocità
+  vy: Float32Array
+  px: Float32Array // ultima posizione disegnata (px), -1e5 se la particella non si vede
+  py: Float32Array
+  busy: boolean
+}
+
+export function makeFx(n: number): Fx {
+  return { ox: new Float32Array(n), oy: new Float32Array(n), vx: new Float32Array(n), vy: new Float32Array(n), px: new Float32Array(n).fill(-1e5), py: new Float32Array(n).fill(-1e5), busy: false }
+}
+
+/** Una spinta radiale attorno a (x, y), in pixel del riquadro: stessa legge del ritratto. */
+export function morphImpulse(fx: Fx, x: number, y: number, radius: number, strength: number, kick: number) {
+  const { px, py, vx, vy } = fx
+  const r2 = radius * radius
+  for (let j = 0; j < px.length; j++) {
+    const dx = px[j] - x
+    const dy = py[j] - y
+    const d2 = dx * dx + dy * dy
+    if (d2 > r2 || d2 < 1e-6) continue
+    const d = Math.sqrt(d2)
+    const f = (1 - d / radius) * (1 - d / radius)
+    const k = f * (strength + kick)
+    vx[j] += (dx / d) * k
+    vy[j] += (dy / d) * k
+  }
+  fx.busy = true
+}
+
+/** Piccoli urti casuali: la scena ferma continua a vibrare appena. */
+export function morphFlicker(fx: Fx, n: number, amp: number) {
+  const len = fx.px.length
+  for (let k = 0; k < n; k++) {
+    const j = (Math.random() * len) | 0
+    if (fx.px[j] < -1e4) continue
+    fx.vx[j] += (Math.random() - 0.5) * amp
+    fx.vy[j] += (Math.random() - 0.5) * amp
+    fx.busy = true
+  }
+}
+
+/** Molla con smorzamento, un passo per fotogramma (come sul ritratto). */
+export function stepFx(fx: Fx) {
+  if (!fx.busy) return
+  const { ox, oy, vx, vy } = fx
+  let any = false
+  for (let j = 0; j < ox.length; j++) {
+    const a = ox[j]
+    const b = oy[j]
+    const c = vx[j]
+    const d = vy[j]
+    if (a === 0 && b === 0 && c === 0 && d === 0) continue
+    const nvx = (c - a * 0.07) * 0.87
+    const nvy = (d - b * 0.07) * 0.87
+    const nox = a + nvx
+    const noy = b + nvy
+    if (Math.abs(nox) < 0.04 && Math.abs(noy) < 0.04 && Math.abs(nvx) < 0.04 && Math.abs(nvy) < 0.04) {
+      ox[j] = 0
+      oy[j] = 0
+      vx[j] = 0
+      vy[j] = 0
+    } else {
+      ox[j] = nox
+      oy[j] = noy
+      vx[j] = nvx
+      vy[j] = nvy
+      any = true
+    }
+  }
+  fx.busy = any
+}
+
+export function clearFx(fx: Fx) {
+  fx.ox.fill(0)
+  fx.oy.fill(0)
+  fx.vx.fill(0)
+  fx.vy.fill(0)
+  fx.px.fill(-1e5)
+  fx.py.fill(-1e5)
+  fx.busy = false
+}
+
 const DUR = 0.36
 const SPAN = 1 - DUR
 
@@ -328,7 +414,7 @@ const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
 const ease = (q: number) => (q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2)
 
 /** Disegna tutte le particelle al progresso `m` (0..LAST). */
-export function drawMorph(ctx: CanvasRenderingContext2D, W: number, H: number, m: number, atlas: Atlas) {
+export function drawMorph(ctx: CanvasRenderingContext2D, W: number, H: number, m: number, atlas: Atlas, fx?: Fx) {
   const M = getMorph()
   const mm = m < 0 ? 0 : m > LAST ? LAST : m
   const si = Math.min(LAST - 1, Math.floor(mm))
@@ -347,7 +433,10 @@ export function drawMorph(ctx: CanvasRenderingContext2D, W: number, H: number, m
     const a0 = A.a[j]
     const a1 = B.a[j]
     const alpha = (a0 + (a1 - a0) * e) * (1 - 0.35 * bell)
-    if (alpha < 0.02) continue
+    if (alpha < 0.02) {
+      if (fx) fx.px[j] = -1e5
+      continue
+    }
 
     let color: number
     if (q <= 0) color = A.col[j]
@@ -358,8 +447,14 @@ export function drawMorph(ctx: CanvasRenderingContext2D, W: number, H: number, m
     const scale = A.s[j] + (B.s[j] - A.s[j]) * e + (0.3 * rnd - 0.28) * bell
     const size = base * scale
 
-    const x = (A.x[j] + (B.x[j] - A.x[j]) * e + L.sx[j] * bell) * W
-    const y = (A.y[j] + (B.y[j] - A.y[j]) * e + L.sy[j] * bell) * H
+    let x = (A.x[j] + (B.x[j] - A.x[j]) * e + L.sx[j] * bell) * W
+    let y = (A.y[j] + (B.y[j] - A.y[j]) * e + L.sy[j] * bell) * H
+    if (fx) {
+      x += fx.ox[j]
+      y += fx.oy[j]
+      fx.px[j] = x
+      fx.py[j] = y
+    }
     ctx.globalAlpha = alpha
     ctx.drawImage(canvas, glyph * px, color * px, px, px, x - size / 2, y - size / 2, size, size)
   }

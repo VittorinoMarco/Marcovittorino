@@ -15,7 +15,7 @@ import {
   glyphFor,
   type PortraitMode,
 } from './portraitCells'
-import { buildAtlas, drawMorph, warmMorph, type Atlas } from './portraitMorph'
+import { buildAtlas, clearFx, drawMorph, makeFx, morphFlicker, morphImpulse, stepFx, warmMorph, type Atlas } from './portraitMorph'
 
 export type { PortraitMode }
 
@@ -74,6 +74,8 @@ export function AsciiPortrait({ mode, ready, className = '', progress }: Props) 
     vx: new Float32Array(N),
     vy: new Float32Array(N),
     active: new Set<number>(),
+    fx: makeFx(FILLED.length),
+    fxLive: false,
     px: -9999,
     py: -9999,
     lastPx: 0.52,
@@ -157,11 +159,11 @@ export function AsciiPortrait({ mode, ready, className = '', progress }: Props) 
     let lastMoveT = 0
 
     const build = () => {
-      const rect = wrap.getBoundingClientRect()
-      if (rect.width < 10) return
+      const w = wrap.offsetWidth // larghezza di layout: non cambia se la scena viene ingrandita da una transform
+      if (w < 10) return
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      s.W = rect.width
-      s.H = rect.width * ((ROWS * CELL_ASPECT) / COLS)
+      s.W = w
+      s.H = w * ((ROWS * CELL_ASPECT) / COLS)
       s.dpr = dpr
       canvas.width = Math.round(s.W * dpr)
       canvas.height = Math.round(s.H * dpr)
@@ -215,21 +217,26 @@ export function AsciiPortrait({ mode, ready, className = '', progress }: Props) 
       }
     }
 
-    const onMove = (e: PointerEvent) => {
+    // le coordinate sono in pixel di layout del riquadro: la scena può essere ingrandita da una transform
+    const local = (e: PointerEvent) => {
       const rect = wrap.getBoundingClientRect()
-      const x = e.clientX - rect.left
-      const y = e.clientY - rect.top
+      const k = rect.width > 0 ? s.W / rect.width : 1
+      return { x: (e.clientX - rect.left) * k, y: (e.clientY - rect.top) * k }
+    }
+    const onMove = (e: PointerEvent) => {
+      const { x, y } = local(e)
       const now = performance.now()
       const dt = Math.max(8, now - lastMoveT)
       lastMoveT = now
       const speed = Math.min(60, Math.hypot(x - s.px, y - s.py) / (dt / 16))
       s.px = x
       s.py = y
-      s.lastPx = Math.min(1, Math.max(0, x / rect.width))
-      s.lastPy = Math.min(1, Math.max(0, y / (rect.width * ((ROWS * CELL_ASPECT) / COLS))))
-      if (!s.reduced && s.introP > 0.98 && s.pSm < 0.001) {
+      s.lastPx = Math.min(1, Math.max(0, x / s.W))
+      s.lastPy = Math.min(1, Math.max(0, y / s.H))
+      if (!s.reduced && s.introP > 0.98) {
         const cw = s.W / COLS
-        impulse(x, y, Math.max(46, s.W * 0.085), cw * 0.35, speed * 0.05)
+        if (s.pSm < 0.001) impulse(x, y, Math.max(46, s.W * 0.085), cw * 0.35, speed * 0.05)
+        else morphImpulse(s.fx, x, y, Math.max(46, s.W * 0.085), cw * 0.35, speed * 0.05)
       }
     }
     const onLeave = () => {
@@ -237,9 +244,10 @@ export function AsciiPortrait({ mode, ready, className = '', progress }: Props) 
       s.py = -9999
     }
     const onDown = (e: PointerEvent) => {
-      if (s.reduced || s.introP < 0.98 || s.pSm > 0.001) return
-      const rect = wrap.getBoundingClientRect()
-      impulse(e.clientX - rect.left, e.clientY - rect.top, s.W * 0.28, s.W / COLS * 2.2, 2.4)
+      if (s.reduced || s.introP < 0.98) return
+      const { x, y } = local(e)
+      if (s.pSm < 0.001) impulse(x, y, s.W * 0.28, (s.W / COLS) * 2.2, 2.4)
+      else morphImpulse(s.fx, x, y, s.W * 0.28, (s.W / COLS) * 2.2, 2.4)
     }
     wrap.addEventListener('pointermove', onMove)
     wrap.addEventListener('pointerleave', onLeave)
@@ -259,7 +267,10 @@ export function AsciiPortrait({ mode, ready, className = '', progress }: Props) 
       if (Math.abs(target - s.pSm) < 0.0006) s.pSm = target
 
       // sfarfallio idle
-      if (!s.reduced && s.introP > 0.98 && t > flickerAt) {
+      if (!s.reduced && s.introP > 0.98 && t > flickerAt && s.pSm >= 0.0005) {
+        flickerAt = t + 120
+        morphFlicker(s.fx, 7, cw * 0.9)
+      } else if (!s.reduced && s.introP > 0.98 && t > flickerAt) {
         flickerAt = t + 120
         for (let k = 0; k < 7; k++) {
           const i = FILLED[(Math.random() * FILLED.length) | 0]
@@ -296,8 +307,14 @@ export function AsciiPortrait({ mode, ready, className = '', progress }: Props) 
       // trasformazione: ogni carattere è una particella (il ritratto fermo usa il livello pre-disegnato)
       if (s.pSm > 0.0005 && s.introP > 0.98) {
         if (!s.atlas) s.atlas = buildAtlas(ch, s.dpr)
-        drawMorph(ctx, s.W, s.H, s.pSm, s.atlas)
+        s.fxLive = true
+        stepFx(s.fx)
+        drawMorph(ctx, s.W, s.H, s.pSm, s.atlas, s.fx)
         return
+      }
+      if (s.fxLive) {
+        clearFx(s.fx)
+        s.fxLive = false
       }
 
       ctx.save()
