@@ -14,7 +14,6 @@ servirlo con `python3 -m http.server <porta>` dalla cartella e usare `--base htt
 | `ritmo` | **A tempo** · il ritratto in versione scura: una parola a ogni battito, scatti e lampi a ogni capitolo | 20 s |
 | `raffica` | **Lavori a raffica** · "150+" siti, un sito a ogni battito, muro inclinato che scorre, tuffo finale | 16 s |
 | `ai` | **Chiedilo all'AI** · finestra di comandi: quattro domande ai propri dati, quattro risposte (numeri di esempio) | 18 s |
-
 | `wa` / `wadark` | Copertina WhatsApp Business 1920×1080 (chiara / scura), un solo fotogramma: `--f 16x9 --stills 0` | — |
 
 I tre video "a tempo" (`ritmo`, `raffica`, `ai`) battono a 120 al minuto (un battito = 0,5 s): tagli e colpi cadono sui battiti.
