@@ -1,4 +1,5 @@
 import gsap from 'gsap'
+import type { Atlas } from '../src/components/hero/portraitMorph'
 import { el } from './common'
 
 /**
@@ -66,4 +67,21 @@ export function makeTicker(parent: HTMLElement, text: string, left: number, top:
   const one = probe.getBoundingClientRect().width || 1
   probe.remove()
   return { node: row, render: (t) => (inner.style.transform = `translateX(${(-(t * speed) % one).toFixed(2)}px)`) }
+}
+
+/** I glifi del ritratto sono scuri: sul fondo scuro li ridisegno chiari. */
+export function recolorAtlas(atlas: Atlas, colors: string[]) {
+  const g = atlas.canvas.getContext('2d')
+  if (!g) return
+  colors.forEach((col, i) => {
+    // 'source-in' agisce su tutta l'area di ritaglio: lo limito alla riga di questo colore
+    g.save()
+    g.beginPath()
+    g.rect(0, i * atlas.px, atlas.canvas.width, atlas.px)
+    g.clip()
+    g.globalCompositeOperation = 'source-in'
+    g.fillStyle = col
+    g.fillRect(0, i * atlas.px, atlas.canvas.width, atlas.px)
+    g.restore()
+  })
 }

@@ -1,8 +1,8 @@
 import gsap from 'gsap'
 import { CELL_ASPECT, COLS, ROWS } from '../src/components/hero/portraitCells'
-import { CHART_ANCHORS, RESULT_CARDS, STAGE_CHIPS, buildAtlas, drawMorph, getMorph, type Atlas } from '../src/components/hero/portraitMorph'
+import { CHART_ANCHORS, RESULT_CARDS, STAGE_CHIPS, buildAtlas, drawMorph, getMorph } from '../src/components/hero/portraitMorph'
 import { Counter, clamp01, el, fadeIn, it0, it1, place, track, type Cue, type Ctx, type Scene } from './common'
-import { BPM, applyGlitch, bt, cutAt, flashAt, makeTicker, pulse, slamIn, type Glitch } from './kinetic'
+import { BPM, applyGlitch, bt, cutAt, flashAt, makeTicker, pulse, recolorAtlas, slamIn, type Glitch } from './kinetic'
 
 /**
  * Video 4 · "A tempo"
@@ -37,23 +37,6 @@ const CHART_CHIPS = [
   { key: 'richieste' as const, label: 'Più richieste' },
   { key: 'fatturato' as const, label: 'Fatturato', tone: 'signal' as const },
 ]
-
-/** I glifi del ritratto sono scuri: sul fondo scuro li ridisegno chiari. */
-function recolor(atlas: Atlas, colors: string[]) {
-  const g = atlas.canvas.getContext('2d')
-  if (!g) return
-  colors.forEach((col, i) => {
-    // 'source-in' agisce su tutta l'area di ritaglio: lo limito alla riga di questo colore
-    g.save()
-    g.beginPath()
-    g.rect(0, i * atlas.px, atlas.canvas.width, atlas.px)
-    g.clip()
-    g.globalCompositeOperation = 'source-in'
-    g.fillStyle = col
-    g.fillRect(0, i * atlas.px, atlas.canvas.width, atlas.px)
-    g.restore()
-  })
-}
 
 export function sceneRitmo(frame: HTMLElement, c: Ctx): Scene {
   const { W, H, u, portrait } = c
@@ -109,7 +92,7 @@ export function sceneRitmo(frame: HTMLElement, c: Ctx): Scene {
   canvas.style.filter = 'brightness(1.5) contrast(1.08)' // sul fondo scuro le particelle devono brillare
   const g = canvas.getContext('2d') as CanvasRenderingContext2D
   const atlas = buildAtlas(sh / ROWS, 1)
-  recolor(atlas, ['#F2F0EB', '#7C90FF', '#FF6B3D'])
+  recolorAtlas(atlas, ['#F2F0EB', '#7C90FF', '#FF6B3D'])
   getMorph()
 
   // ── lampo a ogni passaggio ──────────────────────────────────────────────

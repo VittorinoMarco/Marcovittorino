@@ -3,6 +3,7 @@ import { sceneLavori } from './scene-lavori'
 import { sceneOg } from './scene-og'
 import { sceneRaffica } from './scene-raffica'
 import { sceneRitmo } from './scene-ritmo'
+import { sceneWa } from './scene-wa'
 import { sceneRisultati } from './scene-risultati'
 import { sceneSistema } from './scene-sistema'
 import type { Cue, Ctx, Scene } from './common'
@@ -28,6 +29,8 @@ const factories: Record<string, (frame: HTMLElement, c: Ctx) => Scene | Promise<
   ritmo: sceneRitmo,
   raffica: sceneRaffica,
   ai: sceneAi,
+  wa: (f, c) => sceneWa(f, c, false),
+  wadark: (f, c) => sceneWa(f, c, true),
 }
 
 async function main() {
